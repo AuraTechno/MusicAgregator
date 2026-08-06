@@ -1,0 +1,475 @@
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.back:hover {
+  background: var(--bg-hover);
+  transform: translateY(-1px);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+/* ---------- Секции ---------- */
+
+.section {
+  padding: 20px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #6c5ce7;
+}
+
+/* ---------- UPC ---------- */
+
+.upcBlock {
+  padding: 16px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.upcValue {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.upcCode {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.04em;
+  color: #6c5ce7;
+}
+
+.upcHint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* ---------- Основная информация ---------- */
+
+.mainGrid {
+  display: flex;
+  gap: 20px;
+}
+
+.coverWrap {
+  flex-shrink: 0;
+  width: 200px;
+}
+
+.detailCover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.detailCoverFallback {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  border-radius: 14px;
+}
+
+.infoList {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.infoLabel {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.infoValue {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.badge_draft {
+  background: #2c3e50;
+}
+
+.badge_pending {
+  background: #7f8c8d;
+}
+
+.badge_moderation {
+  background: #f39c12;
+}
+
+.badge_approved {
+  background: #27ae60;
+}
+
+.badge_rejected {
+  background: #e74c3c;
+}
+
+.badge_released {
+  background: #27ae60;
+}
+
+/* ---------- Треки ---------- */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.tracksTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tracksTable th {
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.tracksTable td {
+  padding: 10px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+  color: var(--color-text);
+}
+
+.tracksTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.colNum {
+  width: 40px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.trackTitle {
+  font-weight: 600;
+}
+
+.tiktokHint {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  color: color-mix(in srgb, #6c5ce7 100%, #000 10%);
+  background: color-mix(in srgb, #6c5ce7 12%, transparent);
+}
+
+.explicitBadge,
+.cleanBadge {
+  display: inline-block;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.explicitBadge {
+  color: #e74c3c;
+  background: color-mix(in srgb, #e74c3c 12%, transparent);
+}
+
+.cleanBadge {
+  color: #27ae60;
+  background: color-mix(in srgb, #27ae60 12%, transparent);
+}
+
+.muted {
+  color: var(--color-muted);
+}
+
+/* ---------- Ссылки ---------- */
+
+.linksList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.linkCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  text-decoration: none;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.linkCard:hover {
+  border-color: color-mix(in srgb, #6c5ce7 45%, transparent);
+  transform: translateY(-1px);
+}
+
+.vkGroup {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+.inlineLink {
+  color: #6c5ce7;
+  text-decoration: none;
+}
+
+.inlineLink:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Файлы и комментарии ---------- */
+
+.filesBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fileLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background: #6c5ce7;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 5px 14px color-mix(in srgb, #6c5ce7 30%, transparent);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.fileLink:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px color-mix(in srgb, #6c5ce7 40%, transparent);
+}
+
+.commentBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.commentTitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+}
+
+.commentText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rejectBlock {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, #e74c3c 30%, transparent);
+  background: color-mix(in srgb, #e74c3c 8%, transparent);
+  border-radius: 10px;
+}
+
+.rejectText {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #b03a2e;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* ---------- Поддержка ---------- */
+
+.supportBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  background: var(--bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.supportText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-muted);
+  max-width: 520px;
+}
+
+.supportButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6c5ce7;
+  background: color-mix(in srgb, #6c5ce7 10%, transparent);
+  border: 1px solid color-mix(in srgb, #6c5ce7 40%, transparent);
+  border-radius: 10px;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.supportButton:hover {
+  background: color-mix(in srgb, #6c5ce7 16%, transparent);
+  transform: translateY(-1px);
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 640px) {
+  .page {
+    gap: 16px;
+  }
+
+  .section {
+    padding: 16px;
+  }
+
+  .mainGrid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .coverWrap {
+    width: 100%;
+  }
+
+  .infoRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .infoValue {
+    text-align: left;
+  }
+}

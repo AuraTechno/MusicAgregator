@@ -1,0 +1,448 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+/* Чёрная заставка при загрузке (из чёрного в нормальный вид) */.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #000;
+  pointer-events: none;
+}
+
+.logoWrap {
+  position: absolute;
+  top: 24px;
+  left: 32px;
+  z-index: 1;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+
+.themeWrap {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+}
+
+.logo span {
+  background: linear-gradient(135deg, var(--color-grad-1), var(--color-grad-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  min-height: 480px;
+  max-height: 600px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+
+/* Вкладки */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 20px 24px 0;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab,
+.tabActive {
+  padding: 10px 20px;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+  position: relative;
+}
+
+.tab:hover {
+  color: var(--color-text);
+  background: var(--bg-hover);
+}
+
+.tabActive {
+  color: var(--color-text);
+  background: var(--bg-hover);
+}
+
+.tabActive::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 16px;
+  right: 16px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+
+/* Контент вкладок: скролл внутри плашки */
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 28px 32px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+.content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+.fadeContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.heading {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.subheading {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Форма входа: одна колонка */
+.loginFields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Регистрация: сетка в 2 колонки */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+
+.fieldFull {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.inputWrap {
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.field:focus-within .inputIcon {
+  color: var(--primary);
+}
+
+.field input {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 14px 0 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 14px;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.field input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+}
+
+.field input::placeholder {
+  color: var(--color-muted);
+}
+
+/* Календарь (date picker) — подстраиваем под тему и выравниваем с остальными полями */
+.field input[type="date"] {
+  appearance: none;
+  -webkit-appearance: none;
+  color-scheme: light;
+  min-height: 42px;
+  height: 42px;
+  padding-inline: 40px 14px;
+  padding-block: 0;
+  line-height: normal;
+}
+
+.field input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 42px;
+  line-height: 42px;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-left: 8px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+[data-theme="dark"] .field input[type="date"] {
+  color-scheme: dark;
+}
+
+/* Поле с ошибкой: красная подсветка */
+.fieldError input {
+  border-color: var(--danger);
+}
+
+.fieldError input:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent);
+}
+
+.fieldError .inputIcon {
+  color: var(--danger);
+}
+
+.fieldErrorText {
+  font-size: 12px;
+  color: var(--danger);
+}
+
+/* Тряска поля при ошибке валидации */
+.shakeA {
+  animation: shakeA 0.35s ease-in-out;
+}
+
+.shakeB {
+  animation: shakeB 0.35s ease-in-out;
+}
+
+@keyframes shakeA {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-8px);
+  }
+  40% {
+    transform: translateX(8px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes shakeB {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(8px);
+  }
+  40% {
+    transform: translateX(-8px);
+  }
+  60% {
+    transform: translateX(5px);
+  }
+  80% {
+    transform: translateX(-5px);
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.error {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Кнопки входа через соцсети */
+.socialRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.socialBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease;
+}
+
+.socialBtn:hover {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-hover);
+}
+
+.socialBtn:active {
+  transform: scale(0.97);
+}
+
+.socialIcon {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.socialBtn:hover .socialIcon {
+  transform: scale(1.05);
+}
+
+/* Мобильные устройства */
+@media (max-width: 768px) {
+  .page {
+    padding: 60px 16px 24px;
+  }
+
+  .card {
+    max-width: 100%;
+    min-height: 420px;
+    max-height: 560px;
+    border-radius: 12px;
+  }
+
+  .tabs {
+    padding: 16px 16px 0;
+  }
+
+  .tab,
+  .tabActive {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+
+  .content {
+    padding: 16px 16px 20px;
+  }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 400px) {
+  .card {
+    min-height: 380px;
+    max-height: 520px;
+  }
+
+  .tab,
+  .tabActive {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+
+  .content {
+    padding: 12px 12px 16px;
+  }
+}

@@ -1,0 +1,25 @@
+.page {
+  max-width: 720px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.greeting {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 20px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--primary) 16%, transparent);
+  color: var(--color-text-soft);
+  font-weight: 600;
+}

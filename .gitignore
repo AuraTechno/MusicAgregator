@@ -1,0 +1,152 @@
+# ======================================
+# Environment variables (secrets)
+# ======================================
+.env
+.env.*
+!.env.example
+!.env.*.example
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+*.env
+.secrets
+config/secrets/
+
+# ======================================
+# Python (backend)
+# ======================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.eggs/
+*.egg-info/
+backend/build/
+backend/dist/
+*.manifest
+*.spec
+*.tsbuildinfo
+
+# ======================================
+# Node.js / React (frontend, admin-frontend)
+# ======================================
+node_modules/
+dist/
+build/
+.cache/
+.vite/
+.vercel/
+vite.config.ts.timestamp-*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+lerna-debug.log*
+
+# ======================================
+# Docker
+# ======================================
+docker-data/
+postgres-data/
+pgdata/
+*.log
+*.pid
+*.pid.lock
+
+# ======================================
+# Database dumps
+# ======================================
+*.sql
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+# НО: init-скрипт PostgreSQL хранится в репозитории
+!docker/postgres/init.sql
+
+# ======================================
+# Uploads / Media
+# ======================================
+backend/media/
+media/
+uploads/
+staticfiles/
+temp/
+
+# ======================================
+# Logs
+# ======================================
+logs/
+*.log
+
+# ======================================
+# IDE / Editor
+# ======================================
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+*.sublime-*
+.project
+.classpath
+.settings/
+
+# ======================================
+# OS files
+# ======================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*.tmp
+*.temp
+
+# ======================================
+# Security / Keys
+# ======================================
+*.key
+*.pem
+*.crt
+*.csr
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+.ssh/
+id_rsa
+id_rsa.pub
+
+# ======================================
+# Misc
+# ======================================
+*.bak
+*.old
+*.orig
+*.rej
+*.patch
+*.diff

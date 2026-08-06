@@ -1,0 +1,47 @@
+.ripple {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transition: none;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.toggle:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-hover);
+  color: var(--primary);
+}
+
+.spin {
+  animation: toggleSpin 0.5s ease;
+}
+
+@keyframes toggleSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
