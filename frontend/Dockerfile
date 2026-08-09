@@ -6,6 +6,9 @@ COPY frontend/package.json frontend/package-lock.json* ./
 RUN npm install
 
 COPY frontend/ .
+
+ARG VITE_ADMIN_URL
+ENV VITE_ADMIN_URL=${VITE_ADMIN_URL}
 RUN npm run build
 
 FROM nginx:1.27-alpine AS runtime
